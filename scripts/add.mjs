@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import { measure, slugify } from "./catalogue.mjs";
 
 const HOW = `
-  npm run add -- --library anime --title "Last Train Home" --macbook ~/mac.png --mobile ~/phone.png
+  npm run add -- --library art --title "Hooded Figure" --macbook ~/mac.png --mobile ~/phone.png
 
   --library   the library it goes in; a new name makes a new library
   --title     the name shown on the site

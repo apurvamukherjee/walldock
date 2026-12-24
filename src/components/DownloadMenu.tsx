@@ -4,7 +4,7 @@ import { downloadsOf, type Offer, type ScreenId, type Wallpaper } from "@/lib/ca
 import { CheckIcon, DownloadIcon, LaptopIcon, PhoneIcon } from "./icons";
 import styles from "./DownloadMenu.module.css";
 
-const megabytes = (bytes: number) => `${(bytes / 1e6).toFixed(1)} MB`;
+const weight = (bytes: number) => (bytes < 1e6 ? `${Math.round(bytes / 1e3)} KB` : `${(bytes / 1e6).toFixed(1)} MB`);
 const kind = (offer: Offer) => (offer.name.endsWith(".png") ? "PNG" : "JPEG");
 
 type Saving = { id: ScreenId; part: number; file?: File };
@@ -113,7 +113,7 @@ export function DownloadMenu({ wallpaper, compact, onSaved }: { wallpaper: Wallp
                     </span>
                   )}
                   <span>
-                    {kind(offer)}, {megabytes(offer.bytes)}
+                    {kind(offer)}, {weight(offer.bytes)}
                   </span>
                 </span>
                 {offer.id === best && (
