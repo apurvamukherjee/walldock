@@ -1,0 +1,141 @@
+.root {
+  position: relative;
+}
+
+.button,
+.compact {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  transition:
+    scale 0.12s,
+    background 0.15s;
+}
+.button {
+  gap: 7px;
+  height: 40px;
+  padding: 0 18px 0 14px;
+  border-radius: 20px;
+  background: #fff;
+  color: #111;
+  font-size: 15px;
+  font-weight: 590;
+  box-shadow: 0 6px 24px rgb(0 0 0 / 0.3);
+}
+.button svg {
+  font-size: 18px;
+}
+.button:active,
+.compact:active {
+  scale: 0.96;
+}
+.compact {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--glass);
+  color: var(--ink);
+  font-size: 18px;
+  backdrop-filter: blur(18px) saturate(1.6);
+  box-shadow: var(--glass-edge);
+}
+
+.menu {
+  position: absolute;
+  z-index: 5;
+  right: 0;
+  bottom: calc(100% + 10px);
+  width: 372px;
+  max-width: calc(100vw - 32px);
+  padding: 6px;
+  border-radius: 16px;
+  color: var(--ink);
+  background: var(--glass-thick);
+  backdrop-filter: blur(40px) saturate(1.8);
+  box-shadow:
+    var(--glass-edge),
+    0 18px 60px rgb(0 0 0 / 0.36);
+  transform-origin: 85% 100%;
+  animation: open 0.16s ease-out;
+}
+.menu[data-side="left"] {
+  right: auto;
+  left: 0;
+  transform-origin: 15% 100%;
+}
+@keyframes open {
+  from {
+    opacity: 0;
+    scale: 0.96;
+  }
+}
+
+.offer {
+  position: relative;
+  display: grid;
+  grid-template-columns: 24px 1fr auto;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  color: inherit;
+  outline: none;
+}
+.offer > svg {
+  font-size: 24px;
+}
+.words,
+.facts {
+  display: grid;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+.words strong {
+  font-size: 14px;
+  font-weight: 560;
+  color: var(--ink);
+}
+.facts {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.best {
+  position: absolute;
+  left: 27px;
+  top: 27px;
+  display: grid;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--blue);
+  color: #fff;
+  font-size: 11px;
+}
+.offer:hover,
+.offer:focus-visible {
+  background: var(--blue);
+}
+.offer:hover :is(.words, .words strong, .facts),
+.offer:focus-visible :is(.words, .words strong, .facts),
+.offer:hover,
+.offer:focus-visible {
+  color: #fff;
+}
+.offer:is(:hover, :focus-visible) .best {
+  background: #fff;
+  color: var(--blue);
+}
+/* One highlighted row at a time, as in a Mac menu. */
+.menu:hover .offer:focus-visible:not(:hover) {
+  background: none;
+  color: inherit;
+}
+.menu:hover .offer:focus-visible:not(:hover) :is(.words, .facts) {
+  color: var(--ink-soft);
+}
+.menu:hover .offer:focus-visible:not(:hover) strong {
+  color: var(--ink);
+}

@@ -1,0 +1,102 @@
+:root {
+  color-scheme: light dark;
+  --menu: 34px;
+
+  --ink: light-dark(#1c1c1e, #f4f4f6);
+  --ink-soft: light-dark(#5d5d63, #a9a9b0);
+  --line: light-dark(rgb(0 0 0 / 0.14), rgb(255 255 255 / 0.16));
+  --fill: light-dark(rgb(0 0 0 / 0.07), rgb(255 255 255 / 0.12));
+  --knob: light-dark(#fff, #6a6a70);
+  --blue: light-dark(#0068da, #0a6fe0);
+
+  --glass: light-dark(rgb(246 246 249 / 0.62), rgb(38 38 42 / 0.46));
+  --glass-thick: light-dark(rgb(246 246 249 / 0.86), rgb(36 36 40 / 0.82));
+  --glass-edge:
+    inset 0 0 0 0.5px light-dark(rgb(255 255 255 / 0.8), rgb(255 255 255 / 0.22)),
+    inset 0 1px 0 light-dark(rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.2)), 0 0 0 0.5px rgb(0 0 0 / 0.22);
+  --window: light-dark(rgb(244 244 247 / 0.93), rgb(28 28 31 / 0.9));
+  --window-solid: light-dark(#f3f3f6, #1d1d20);
+}
+:root[data-appearance="light"] {
+  color-scheme: light;
+}
+:root[data-appearance="dark"] {
+  color-scheme: dark;
+}
+
+@media (max-width: 760px) {
+  :root {
+    --menu: 48px;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  background: #000;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Inter Variable", "Segoe UI", sans-serif;
+  font-size: 15px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+a {
+  text-decoration: none;
+}
+button {
+  font: inherit;
+  cursor: default;
+}
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--blue) 80%, #fff);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.missing {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 10px;
+  min-height: 100svh;
+  padding: 24px;
+  color: #f4f4f6;
+  text-align: center;
+}
+.missing h1 {
+  margin: 0;
+  font-size: 24px;
+  letter-spacing: -0.02em;
+}
+.missing p {
+  margin: 0;
+  color: #a9a9b0;
+}
+.missing a {
+  margin-top: 14px;
+  padding: 9px 18px;
+  border-radius: 20px;
+  background: #fff;
+  color: #111;
+  font-weight: 590;
+}

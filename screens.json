@@ -1,0 +1,20 @@
+{
+  "macbook-small": {
+    "title": "MacBook 13″ and 14″",
+    "fits": "Air 13″, Pro 14″ and Neo",
+    "width": 3024,
+    "height": 1986
+  },
+  "macbook-big": {
+    "title": "MacBook 15″ and 16″",
+    "fits": "Air 15″ and Pro 16″",
+    "width": 3472,
+    "height": 2266
+  },
+  "mobile": {
+    "title": "Mobile",
+    "fits": "Any phone",
+    "width": 1170,
+    "height": 2532
+  }
+}

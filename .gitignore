@@ -1,0 +1,10 @@
+node_modules
+.next
+out
+public/files
+public/previews
+src/lib/catalogue.json
+next-env.d.ts
+*.tsbuildinfo
+.vercel
+.DS_Store

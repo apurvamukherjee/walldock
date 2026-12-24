@@ -1,0 +1,87 @@
+.stage {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: #000;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #000 var(--blur) center / cover;
+  will-change: transform, clip-path;
+}
+
+.picture {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+.picture[data-loaded="true"] {
+  opacity: 1;
+}
+.picture img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.frame {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--menu) + 24px);
+  bottom: calc(var(--shelf) + 28px);
+  translate: -50% 0;
+  overflow: hidden;
+  container-type: size;
+  background: #000 var(--blur) center / cover;
+}
+.frame[data-device="mobile"] {
+  aspect-ratio: 1170 / 2532;
+  border-radius: clamp(30px, 5vh, 52px);
+  corner-shape: superellipse(1.4);
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.28),
+    0 0 0 7px #050506,
+    0 0 0 8px rgb(255 255 255 / 0.2),
+    0 30px 80px rgb(0 0 0 / 0.6);
+}
+.frame[data-device="macbook"] {
+  top: 50%;
+  bottom: auto;
+  translate: -50% -72%;
+  width: calc(100% - 44px);
+  aspect-ratio: 3840 / 2486;
+  border-radius: 10px;
+  box-shadow:
+    0 0 0 5px #050506,
+    0 0 0 6px rgb(255 255 255 / 0.24),
+    0 24px 60px rgb(0 0 0 / 0.6);
+}
+/* The screen inside the frame is sharp; around it is the same picture, far out of focus. */
+.layer:has(.frame) {
+  background: #000;
+}
+.layer:has(.frame)::before {
+  content: "";
+  position: absolute;
+  inset: -80px;
+  background: var(--blur) center / cover;
+  filter: blur(44px) brightness(0.55);
+}
+
+.phoneOnly {
+  display: none;
+}
+@media (max-width: 760px) {
+  .phoneOnly {
+    display: block;
+    position: absolute;
+    inset: 0;
+    transition: opacity 0.3s;
+  }
+}

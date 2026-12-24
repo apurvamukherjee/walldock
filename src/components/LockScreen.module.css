@@ -1,0 +1,26 @@
+.lock {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 13cqh;
+  color: #fff;
+  pointer-events: none;
+}
+.lock[data-tone="light"] {
+  color: #111;
+}
+.date {
+  margin-top: 13cqh;
+  font-size: max(5.4cqw, 10px);
+  font-weight: 560;
+}
+.time {
+  font-size: 23cqw;
+  font-weight: 640;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}

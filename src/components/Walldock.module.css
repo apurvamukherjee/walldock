@@ -1,0 +1,221 @@
+.root {
+  --shelf: clamp(100px, 7vw, 122px);
+}
+
+.backdrop {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+}
+/* While a picture grows out of the library it passes in front of the window. */
+.backdrop[data-raised="true"] {
+  z-index: 25;
+  pointer-events: none;
+}
+.backdrop[data-raised="true"] > div {
+  background: none;
+}
+.backdrop[data-raised="true"] > div > :not(:last-child) {
+  visibility: hidden;
+}
+
+.desk {
+  position: relative;
+  z-index: 10;
+  height: calc(100vh - 16px);
+  height: calc(100svh - 16px);
+}
+.wall {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  border: 0;
+  background: none;
+  cursor: default;
+}
+.wall:focus-visible {
+  outline-offset: -6px;
+}
+
+.shelf {
+  position: absolute;
+  inset: auto 0 0;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 24px;
+  height: var(--shelf);
+  padding: 0 28px 14px;
+  color: #fff;
+  pointer-events: none;
+  transition:
+    opacity 0.35s,
+    translate 0.45s cubic-bezier(0.32, 0.72, 0, 1);
+}
+.shelf > * > * {
+  pointer-events: auto;
+}
+.root[data-tone="light"] .shelf {
+  color: #111;
+}
+
+.about {
+  text-shadow:
+    0 0 18px rgb(0 0 0 / 0.55),
+    0 1px 3px rgb(0 0 0 / 0.4);
+}
+.root[data-tone="light"] .about {
+  text-shadow: 0 0 18px rgb(255 255 255 / 0.6);
+}
+.about h1 {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 680;
+  line-height: 1.2;
+  letter-spacing: -0.018em;
+}
+.about p {
+  margin: 2px 0 0;
+  font-size: 14px;
+  opacity: 0.78;
+}
+.about a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+.swap {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--glass);
+  color: var(--ink);
+  font-size: 21px;
+  backdrop-filter: blur(24px) saturate(1.7);
+  box-shadow:
+    var(--glass-edge),
+    0 6px 24px rgb(0 0 0 / 0.24);
+  transition: scale 0.12s;
+}
+.swap:active {
+  scale: 0.94;
+}
+
+/* The wallpaper comes first, then the desktop arrives around it. */
+.shelf {
+  animation: arrive 0.9s 0.15s cubic-bezier(0.32, 0.72, 0, 1) backwards;
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    translate: 0 70px;
+  }
+}
+
+/* Clicking the wallpaper clears the desktop, as on a Mac. */
+.root[data-alone="true"] .shelf {
+  opacity: 0;
+  translate: 0 60px;
+  visibility: hidden;
+  transition-property: opacity, translate, visibility;
+}
+.root[data-alone="true"] > header {
+  opacity: 0;
+  translate: 0 -40px;
+  visibility: hidden;
+  transition-property: opacity, translate, visibility;
+}
+
+.footer {
+  position: relative;
+  z-index: 10;
+  padding: 26px 16px 30px;
+  color: #fff;
+  font-size: 13px;
+  text-align: center;
+  text-shadow: 0 0 12px rgb(0 0 0 / 0.7);
+}
+.root[data-tone="light"] .footer {
+  color: #111;
+  text-shadow: none;
+}
+
+.toast {
+  position: fixed;
+  z-index: 40;
+  top: calc(var(--menu) + 12px);
+  right: 16px;
+  display: grid;
+  gap: 1px;
+  width: 344px;
+  max-width: calc(100vw - 32px);
+  padding: 13px 16px;
+  border-radius: 18px;
+  color: var(--ink);
+  background: var(--glass-thick);
+  backdrop-filter: blur(40px) saturate(1.8);
+  box-shadow:
+    var(--glass-edge),
+    0 14px 44px rgb(0 0 0 / 0.3);
+  font-size: 13px;
+  translate: calc(100% + 24px) 0;
+  visibility: hidden;
+  transition:
+    translate 0.5s cubic-bezier(0.32, 0.72, 0, 1),
+    visibility 0.5s;
+}
+.toast[data-open="true"] {
+  translate: 0 0;
+  visibility: visible;
+}
+.toast strong {
+  font-weight: 620;
+}
+
+@media (max-width: 1180px) {
+  .root {
+    --shelf: 158px;
+  }
+  .shelf {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 14px 24px;
+  }
+  .dock {
+    grid-column: 1 / -1;
+    order: 3;
+    justify-self: center;
+    max-width: 100%;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .root {
+    --shelf: 162px;
+  }
+  .shelf {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: 0 16px 14px;
+  }
+  .about h1 {
+    font-size: 19px;
+  }
+  /* The menu opens over the title, so the title steps aside. */
+  .about {
+    transition: opacity 0.15s;
+  }
+  .shelf:has([aria-expanded="true"]) .about {
+    opacity: 0;
+  }
+}
