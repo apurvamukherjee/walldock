@@ -44,8 +44,9 @@
 
 .about {
   text-shadow:
-    0 0 18px rgb(0 0 0 / 0.55),
-    0 1px 3px rgb(0 0 0 / 0.4);
+    0 0 30px rgb(0 0 0 / 0.8),
+    0 0 10px rgb(0 0 0 / 0.6),
+    0 1px 2px rgb(0 0 0 / 0.5);
 }
 .root[data-tone="light"] .about {
   text-shadow: 0 0 18px rgb(255 255 255 / 0.6);
@@ -60,7 +61,7 @@
 .about p {
   margin: 2px 0 0;
   font-size: 14px;
-  opacity: 0.78;
+  opacity: 0.88;
 }
 .about a {
   color: inherit;
