@@ -32,11 +32,15 @@
   opacity: 0;
   transition: opacity 0.25s;
 }
+.bar[data-tone="dark"] {
+  text-shadow: 0 0 10px rgb(0 0 0 / 0.7);
+}
 .bar[data-tone="light"] {
   color: #111;
 }
 .bar[data-over="true"] {
   color: var(--ink);
+  text-shadow: none;
 }
 .bar[data-over="true"]::before {
   opacity: 1;

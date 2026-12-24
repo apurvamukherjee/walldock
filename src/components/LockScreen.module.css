@@ -5,7 +5,6 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding-top: 13cqh;
   color: #fff;
   pointer-events: none;
 }
@@ -13,7 +12,7 @@
   color: #111;
 }
 .date {
-  margin-top: 13cqh;
+  margin-top: 12.5cqh; /* where a phone puts it, so nothing on the wallpaper hides behind it */
   font-size: max(5.4cqw, 10px);
   font-weight: 560;
 }

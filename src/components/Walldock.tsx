@@ -118,7 +118,7 @@ export function Walldock({ start }: { start: string }) {
   }
 
   return (
-    <div className={styles.root} data-alone={alone} data-tone={view.bottom}>
+    <div className={styles.root} data-alone={alone} data-tone={framed ? "dark" : view.bottom}>
       <Stage
         scene={{ ...shown, framed }}
         raised={raised}
@@ -148,7 +148,7 @@ export function Walldock({ start }: { start: string }) {
           }}
         />
         <div className={styles.shelf} ref={shelf}>
-          <div className={styles.about}>
+          <div className={styles.about} data-corner={framed ? "dark" : view.corner}>
             <h1>{wallpaper.title}</h1>
             <p>
               {libraryOf(wallpaper).title}

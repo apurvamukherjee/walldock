@@ -13,9 +13,10 @@ export type View = {
   avif: { width: number; src: string }[];
   jpeg: string;
   blur: string;
-  /** Brightness behind the menu bar and behind the dock. */
+  /** Brightness behind the menu bar, behind the dock and behind the title in the corner. */
   top: Tone;
   bottom: Tone;
+  corner: Tone;
   downloads: Download[];
 };
 

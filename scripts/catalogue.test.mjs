@@ -44,6 +44,28 @@ test("a wallpaper offers two MacBook sizes and one mobile file", async () => {
   assert.equal(bus.artist, "A. Painter");
 });
 
+test("text over the picture suits the part it stands on, not the whole", async () => {
+  const floor = await sharp({ create: { width: 3840, height: 700, channels: 3, background: "#fff" } }).png().toBuffer();
+  const dark = sharp({ create: { width: 3840, height: 2486, channels: 3, background: "#000" } });
+  await put("abstract", "floor", { "macbook.png": await dark.composite([{ input: floor, left: 0, top: 1786 }]).png().toBuffer() });
+  const { wallpapers } = await buildCatalogue(options);
+  await rm(path.join(options.source, "abstract/floor"), { recursive: true });
+  const { top, bottom, corner } = wallpapers.find((wallpaper) => wallpaper.slug === "floor").macbook;
+  assert.deepEqual([top, bottom, corner], ["dark", "light", "light"]);
+});
+
+test("lettering on a plain background is framed whole in the dock", async () => {
+  const wide = sharp({ create: { width: 3840, height: 2486, channels: 3, background: "#000" } });
+  const bar = await sharp({ create: { width: 3200, height: 300, channels: 3, background: "#fff" } }).png().toBuffer();
+  await put("abstract", "bar", { "macbook.png": await wide.composite([{ input: bar, left: 320, top: 1093 }]).png().toBuffer() });
+  const { wallpapers } = await buildCatalogue(options);
+  await rm(path.join(options.source, "abstract/bar"), { recursive: true });
+  const tile = path.join(options.publicDir, wallpapers.find((wallpaper) => wallpaper.slug === "bar").tile);
+  const { data } = await sharp(tile).extract({ left: 0, top: 120, width: 240, height: 1 }).greyscale().raw().toBuffer({ resolveWithObject: true });
+  assert.ok(data[4] < 40 && data[235] < 40, "there is room at both ends");
+  assert.ok(data[30] > 215 && data[210] > 215, "neither end is cut off");
+});
+
 test("the full-size download is the original, byte for byte", async () => {
   const { wallpapers } = await buildCatalogue(options);
   const big = wallpapers.find((wallpaper) => wallpaper.slug === "night-bus").macbook.downloads[1];

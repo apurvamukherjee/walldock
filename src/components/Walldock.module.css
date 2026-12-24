@@ -51,6 +51,16 @@
 .root[data-tone="light"] .about {
   text-shadow: 0 0 18px rgb(255 255 255 / 0.6);
 }
+/* With room to spare the title stands in the corner, which can be bright on a dark wallpaper. */
+@media (min-width: 761px) {
+  .about[data-corner="light"] {
+    color: #111;
+    text-shadow:
+      0 0 6px #fff,
+      0 0 14px #fff,
+      0 0 26px #fff;
+  }
+}
 .about h1 {
   margin: 0;
   font-size: 21px;
@@ -191,6 +201,18 @@
   .shelf {
     grid-template-columns: minmax(0, 1fr) auto;
     padding: 0 16px 14px;
+  }
+  /* On a narrow screen the title sits on the artwork, which fades out under it. */
+  .shelf::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -70px 0 0;
+    background: linear-gradient(transparent, rgb(0 0 0 / 0.62) 62%);
+    pointer-events: none;
+  }
+  .root[data-tone="light"] .shelf::before {
+    background: linear-gradient(transparent, rgb(255 255 255 / 0.9) 62%);
   }
   .about h1 {
     font-size: 19px;

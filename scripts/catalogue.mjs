@@ -11,7 +11,7 @@ const screens = JSON.parse(await readFile(path.join(root, "screens.json"), "utf8
 /** Preview widths per device. The last one also gets a JPEG for browsers without AVIF. */
 const PREVIEWS = { macbook: [640, 1280, 1920, 2880], mobile: [400, 800, 1170] };
 /** Raise this when the way previews are made changes, so cached ones are rebuilt. */
-const RECIPE = "2";
+const RECIPE = "3";
 const PICTURE = /\.(png|jpe?g)$/i;
 
 export const slugify = (text) =>
@@ -51,14 +51,16 @@ async function readJson(file) {
 const folders = async (dir) =>
   (await readdir(dir, { withFileTypes: true })).filter((entry) => entry.isDirectory() && !entry.name.startsWith(".")).map((entry) => entry.name);
 
-/** Whether light or dark text reads better over a horizontal band of the picture. */
-async function tone(file, { width, height }, from, to) {
+/** Whether light or dark text reads better over a horizontal band of the picture, or over the left part of it. */
+async function tone(file, { width, height }, from, to, across = 1) {
   const top = Math.round(height * from);
-  const { channels } = await sharp(file)
-    .extract({ left: 0, top, width, height: Math.round(height * to) - top })
+  const band = await sharp(file)
+    .extract({ left: 0, top, width: Math.round(width * across), height: Math.round(height * to) - top })
     .resize(32, 8, { fit: "fill" })
     .removeAlpha()
-    .stats();
+    .png()
+    .toBuffer(); // stats() looks at the whole input, so the band has to be cut out first
+  const { channels } = await sharp(band).stats();
   const [r, g, b] = channels.map((channel) => channel.mean);
   return 0.2126 * r + 0.7152 * g + 0.0722 * b > 150 ? "light" : "dark";
 }
@@ -84,6 +86,28 @@ async function accentOf(file) {
   const best = [...bins.values()].sort((a, b) => b.weight - a.weight)[0];
   if (!best) return "hsl(0 0% 62%)";
   return `hsl(${Math.round((Math.atan2(best.y, best.x) * 180) / Math.PI + 360) % 360} 72% 58%)`;
+}
+
+/**
+ * A square of the picture for the dock. Lettering or a figure on a plain
+ * background is framed whole; anything else is cut where the detail is.
+ */
+async function tileOf(file, size) {
+  const small = await sharp(file).resize(960).removeAlpha().png().toBuffer({ resolveWithObject: true });
+  const { width, height } = small.info;
+  const { data: corner } = await sharp(small.data).extract({ left: 2, top: 2, width: 1, height: 1 }).raw().toBuffer({ resolveWithObject: true });
+  const background = { r: corner[0], g: corner[1], b: corner[2] };
+  const { info } = await sharp(small.data).trim({ background, threshold: 24 }).toBuffer({ resolveWithObject: true });
+  const [left, top] = [-info.trimOffsetLeft, -info.trimOffsetTop];
+  const plain = left > width * 0.05 && top > height * 0.05 && left + info.width < width * 0.98;
+  if (!plain) return sharp(file).resize(size, size, { fit: "cover", position: "attention" });
+
+  const side = Math.round(Math.max(info.width, info.height) * 1.16);
+  const above = top + info.height > height * 0.98 ? side - info.height : Math.round((side - info.height) / 2); // cut off by the edge: leave it standing there
+  const beside = Math.round((side - info.width) / 2);
+  const box = await sharp(small.data).extract({ left, top, width: info.width, height: info.height }).toBuffer();
+  const framed = await sharp({ create: { width: side, height: side, channels: 3, background } }).composite([{ input: box, left: beside, top: above }]).png().toBuffer();
+  return sharp(framed).resize(size, size);
 }
 
 /**
@@ -167,6 +191,7 @@ export async function buildCatalogue({ source, publicDir, cacheDir }) {
         blur: `data:image/webp;base64,${blur.toString("base64")}`,
         top: await tone(bytes, size, 0, 0.05),
         bottom: await tone(bytes, size, 0.8, 1),
+        corner: await tone(bytes, size, 0.86, 0.97, 0.12),
         downloads,
       },
       bytes,
@@ -205,8 +230,8 @@ export async function buildCatalogue({ source, publicDir, cacheDir }) {
         artist: details.artist ?? null,
         source: details.source ?? null,
         accent: await accentOf(main.bytes),
-        tile: await produce(`${main.hash}-tile.jpg`, `previews/${slug}-tile.${main.hash}.jpg`, () =>
-          sharp(main.bytes).resize(240, 240, { fit: "cover", position: "attention" }).jpeg({ quality: 86, mozjpeg: true }).toBuffer(),
+        tile: await produce(`${main.hash}-tile.jpg`, `previews/${slug}-tile.${main.hash}.jpg`, async () =>
+          (await tileOf(main.bytes, 240)).jpeg({ quality: 88, mozjpeg: true }).toBuffer(),
         ),
         card: await produce(`${main.hash}-card.jpg`, `previews/${slug}-card.${main.hash}.jpg`, () =>
           sharp(main.bytes).resize(1200, 630, { fit: "cover" }).jpeg({ quality: 86, mozjpeg: true }).toBuffer(),
