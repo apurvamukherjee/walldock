@@ -205,8 +205,8 @@ export async function buildCatalogue({ source, publicDir, cacheDir }) {
         artist: details.artist ?? null,
         source: details.source ?? null,
         accent: await accentOf(main.bytes),
-        tile: await produce(`${main.hash}-tile.avif`, `previews/${slug}-tile.${main.hash}.avif`, () =>
-          sharp(main.bytes).resize(240, 240, { fit: "cover", position: "attention" }).avif({ quality: 66 }).toBuffer(),
+        tile: await produce(`${main.hash}-tile.jpg`, `previews/${slug}-tile.${main.hash}.jpg`, () =>
+          sharp(main.bytes).resize(240, 240, { fit: "cover", position: "attention" }).jpeg({ quality: 86, mozjpeg: true }).toBuffer(),
         ),
         card: await produce(`${main.hash}-card.jpg`, `previews/${slug}-card.${main.hash}.jpg`, () =>
           sharp(main.bytes).resize(1200, 630, { fit: "cover" }).jpeg({ quality: 86, mozjpeg: true }).toBuffer(),
