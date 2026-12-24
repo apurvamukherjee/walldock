@@ -27,8 +27,9 @@ function useMagnification() {
       strength += (target - strength) * 0.22;
       if (Math.abs(target - strength) < 0.004) strength = target;
       const tiles = [...dock.querySelectorAll<HTMLElement>("[data-tile]")];
-      const size = parseFloat(getComputedStyle(dock).getPropertyValue("--tile"));
-      const gap = parseFloat(getComputedStyle(dock).getPropertyValue("--gap"));
+      const style = getComputedStyle(dock);
+      const size = dock.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom); // a tile at rest fills the dock
+      const gap = parseFloat(style.columnGap);
       const span = tiles.length * size + (tiles.length - 1) * gap;
       const box = dock.getBoundingClientRect();
       const left = box.x + box.width / 2 - span / 2;
