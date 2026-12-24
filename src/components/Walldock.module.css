@@ -2,23 +2,6 @@
   --shelf: clamp(100px, 7vw, 122px);
 }
 
-.backdrop {
-  position: fixed;
-  z-index: 0;
-  inset: 0;
-}
-/* While a picture grows out of the library it passes in front of the window. */
-.backdrop[data-raised="true"] {
-  z-index: 25;
-  pointer-events: none;
-}
-.backdrop[data-raised="true"] > div {
-  background: none;
-}
-.backdrop[data-raised="true"] > div > :not(:last-child) {
-  visibility: hidden;
-}
-
 .desk {
   position: relative;
   z-index: 10;

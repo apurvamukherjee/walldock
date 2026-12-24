@@ -119,19 +119,18 @@ export function Walldock({ start }: { start: string }) {
 
   return (
     <div className={styles.root} data-alone={alone} data-tone={view.bottom}>
-      <div className={styles.backdrop} data-raised={raised}>
-        <Stage
-          scene={{ ...shown, framed }}
-          onSettled={() => {
-            if (raised) toTop("instant");
-            setRaised(false);
-          }}
-        />
-      </div>
+      <Stage
+        scene={{ ...shown, framed }}
+        raised={raised}
+        onSettled={() => {
+          if (raised) toTop("instant");
+          setRaised(false);
+        }}
+      />
 
       <MenuBar
         tone={framed ? "dark" : view.top}
-        over={over && !raised}
+        over={over}
         onHome={() => toTop(prefersStillness() ? "instant" : "smooth")}
         onHide={() => setAlone(true)}
       />

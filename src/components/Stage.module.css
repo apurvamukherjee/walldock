@@ -1,16 +1,15 @@
-.stage {
-  position: fixed;
-  inset: 0;
-  overflow: hidden;
-  background: #000;
-}
-
+/* Layers belong to the page itself, not to a wrapper, so that one of them can pass in front of the library. */
 .layer {
-  position: absolute;
+  position: fixed;
+  z-index: 0;
   inset: 0;
   overflow: hidden;
   background: #000 var(--blur) center / cover;
   will-change: transform, clip-path;
+}
+.layer[data-raised="true"] {
+  z-index: 25;
+  pointer-events: none;
 }
 
 .picture {
@@ -84,4 +83,7 @@
     inset: 0;
     transition: opacity 0.3s;
   }
+}
+:global([data-alone="true"]) .phoneOnly {
+  opacity: 0;
 }

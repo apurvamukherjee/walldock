@@ -31,7 +31,9 @@ function growth(from: DOMRect, width: number, height: number): Keyframe[] {
   ];
 }
 
-function Layer({ scene, entering, onDone }: { scene: Scene; entering: boolean; onDone: () => void }) {
+type LayerProps = { scene: Scene; entering: boolean; raised: boolean; onDone: () => void };
+
+function Layer({ scene, entering, raised, onDone }: LayerProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [loaded, setLoaded] = useState(!entering);
   const { wallpaper, framed, from } = scene;
@@ -65,7 +67,7 @@ function Layer({ scene, entering, onDone }: { scene: Scene; entering: boolean; o
   );
 
   return (
-    <div ref={ref} className={styles.layer} style={{ "--blur": `url(${view.blur})` } as React.CSSProperties}>
+    <div ref={ref} className={styles.layer} data-raised={raised} style={{ "--blur": `url(${view.blur})` } as React.CSSProperties}>
       {framed ? (
         <div className={styles.frame} data-device={framed}>
           {picture}
@@ -83,24 +85,28 @@ function Layer({ scene, entering, onDone }: { scene: Scene; entering: boolean; o
   );
 }
 
+type Props = {
+  scene: Scene;
+  /** Show the arriving wallpaper in front of the library rather than behind it. */
+  raised: boolean;
+  onSettled: () => void;
+};
+
 /** The wallpaper behind everything. Give it a new scene and it moves there, then tells you it has settled. */
-export function Stage({ scene, onSettled }: { scene: Scene; onSettled: () => void }) {
+export function Stage({ scene, raised, onSettled }: Props) {
   const [layers, setLayers] = useState([scene]);
   if (layers.at(-1)!.id !== scene.id) setLayers([...layers, scene]);
 
-  return (
-    <div className={styles.stage}>
-      {layers.map((layer) => (
-        <Layer
-          key={layer.id}
-          scene={layer}
-          entering={layer.id > 0}
-          onDone={() => {
-            setLayers((all) => all.filter((other) => other.id >= layer.id));
-            onSettled();
-          }}
-        />
-      ))}
-    </div>
-  );
+  return layers.map((layer) => (
+    <Layer
+      key={layer.id}
+      scene={layer}
+      entering={layer.id > 0}
+      raised={raised && layer.id === scene.id}
+      onDone={() => {
+        setLayers((all) => all.filter((other) => other.id >= layer.id));
+        onSettled();
+      }}
+    />
+  ));
 }
